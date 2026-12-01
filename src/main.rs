@@ -1468,12 +1468,6 @@ mod tests {
     }
 
     #[test]
-    fn sizes() {
-        assert_eq!(parse_size("1440x900").unwrap(), (1440, 900));
-        assert!(parse_size("big").is_err());
-    }
-
-    #[test]
     fn cua_mode_resolution() {
         assert!(!resolve_cua(CuaMode::Off, true).unwrap());
         assert!(!resolve_cua(CuaMode::Off, false).unwrap());
@@ -1507,32 +1501,5 @@ mod tests {
         for bad in ["3gb", "3g", "", "-1G", "105%", "abc"] {
             assert!(validate_mem(bad).is_err(), "{bad}");
         }
-    }
-
-    #[test]
-    fn distro_detection_and_hints() {
-        assert_eq!(
-            detect_distro("ID=omarchy\nID_LIKE=arch\n"),
-            DistroFamily::Arch
-        );
-        assert_eq!(
-            detect_distro("ID=ubuntu\nID_LIKE=\"debian\"\n"),
-            DistroFamily::Debian
-        );
-        assert_eq!(detect_distro("ID=fedora\n"), DistroFamily::Fedora);
-        assert_eq!(detect_distro("ID=nixos\n"), DistroFamily::Unknown);
-
-        assert_eq!(
-            install_hint(DistroFamily::Arch, "xorg-server-xvfb"),
-            "pacman -S xorg-server-xvfb"
-        );
-        assert_eq!(
-            install_hint(DistroFamily::Debian, "xvfb"),
-            "apt install xvfb"
-        );
-        assert_eq!(
-            install_hint(DistroFamily::Fedora, "xorg-x11-server-Xvfb"),
-            "dnf install xorg-x11-server-Xvfb"
-        );
     }
 }

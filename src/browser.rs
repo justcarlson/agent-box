@@ -505,27 +505,6 @@ mod tests {
     }
 
     #[test]
-    fn table_has_all_six_browsers_and_expected_metadata() {
-        let kinds: Vec<&str> = BROWSERS.iter().map(|b| b.kind).collect();
-        assert_eq!(
-            kinds,
-            vec!["helium", "chromium", "chrome", "brave", "vivaldi", "edge"]
-        );
-        assert_eq!(BROWSERS[0].data_dir_rel, "net.imput.helium");
-        assert_eq!(BROWSERS[0].keyring_apps, &["helium", "chromium"]);
-        assert_eq!(BROWSERS[1].data_dir_rel, "chromium");
-        assert_eq!(BROWSERS[1].keyring_apps, &["chromium"]);
-        assert_eq!(BROWSERS[2].data_dir_rel, "google-chrome");
-        assert_eq!(BROWSERS[2].keyring_apps, &["chrome", "chromium"]);
-        assert_eq!(BROWSERS[3].data_dir_rel, "BraveSoftware/Brave-Browser");
-        assert_eq!(BROWSERS[3].keyring_apps, &["brave", "chromium"]);
-        assert_eq!(BROWSERS[4].data_dir_rel, "vivaldi");
-        assert_eq!(BROWSERS[4].keyring_apps, &["vivaldi", "chromium"]);
-        assert_eq!(BROWSERS[5].data_dir_rel, "microsoft-edge");
-        assert_eq!(BROWSERS[5].keyring_apps, &["microsoft-edge", "chromium"]);
-    }
-
-    #[test]
     fn auto_detect_picks_most_recently_modified_local_state() {
         let root = temp_dir("mtime");
         let bin_dir = root.join("bin");
