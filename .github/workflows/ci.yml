@@ -25,11 +25,16 @@ jobs:
           persist-credentials: false
       # Bots such as Dependabot write their own bodies. No `edited` trigger:
       # file-pr runs the same script before it posts the body.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.type != 'Bot'
+        with:
+          node-version: "24.22.0"
+          package-manager-cache: false
       - name: PR body follows the pr skill
         if: github.event_name == 'pull_request' && github.event.pull_request.user.type != 'Bot'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: python3 -I .github/scripts/check-pr-body.py
+        run: node .github/scripts/check-pr-body.mjs
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           toolchain: stable
